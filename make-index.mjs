@@ -38,7 +38,7 @@ const JOIN_JS = String.raw`
     function pd(n) { return n ? '<i class="pdot">' + esc(n) + '</i>' : ''; }   // 새 소식: 쪽지 + 이야기 새 글 + 내 글 반응(저장해 둔 값)
     var dot = pd(sess.notes);
     document.getElementById('prof').innerHTML = '<details class="pmenu"><summary aria-label="내 메뉴"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' + pd((sess.notes || 0) + tm) + '</summary><div>'
-      + '<a href="' + tp + '">선생님 페이지</a><a href="' + bp + '#talk">이야기' + pd(tm) + '</a><a href="' + bp + '#notes">쪽지' + dot + '</a><a href="policy.html">약관·개인정보</a></div></details>';
+      + '<a href="' + tp + '">선생님 페이지</a><a href="' + bp + '#talk">이야기' + pd(tm) + '</a><a href="' + bp + '#notes">쪽지' + dot + '</a><a href="teacher-guide.html">사용 안내</a><a href="policy.html">약관·개인정보</a></div></details>';
     document.addEventListener('click', function (e) { var m = document.querySelector('.pmenu[open]'); if (m && !m.contains(e.target)) m.open = false; });
     var tg = document.getElementById('tgo'); tg.textContent = rooms.length ? '새 수업방 만들기 · 선생님 페이지' : '새 수업방 만들기'; tg.href = 'teach.html' + (pass ? '?' + pass : '') + '#makecard';
     if (rooms.length) tg.classList.remove('main');
@@ -262,6 +262,7 @@ kbd { font: 600 13px var(--f-body); border: 1.5px solid var(--ink-2); border-bot
 .joinmore .btn, .door .links .btn { flex: 1 1 0; min-width: max-content; justify-content: center; }
 .door .links .wide { flex-basis: 100%; min-height: 56px; }
 .door .links { row-gap: 12px; }
+@media (max-width: 520px) { .door .links .btn:not(.wide) { min-width: 0; padding-inline: 8px; font-size: 14px; white-space: nowrap; } }   /* 2026-11-23 «버튼은 모바일에서는 한줄로»: 사용 안내·학생 쪽 화면 보기를 나란히 */
 .joinf input { box-sizing: border-box; height: 56px; min-height: 0; padding-block: 0; }
 .mine[hidden] { display: none; }
 /* 두 칸을 같은 틀로: 설명 한 줄 → 큰 단추 줄(56px) → 같은 너비 단추 두 개 → 점선 아래 한 줄 */
@@ -314,7 +315,7 @@ ${site.draft ? '<div class="draft">미리보기 — 아직 공개하지 않은 �
   <p class="pen">보고, 끌어 보고, 다시 생각하기</p>
   <img class="vine" src="brand/vine.svg" alt="">
 </header>
-<div class="nt-wrap"><div id="notice" data-who="teacher"></div><script src="notice.js" defer></script></div>
+<div class="nt-wrap"><div id="notice"></div><script src="notice.js" defer></script></div>
 
 <section class="app" id="app" aria-label="앱으로 설치하기">  <img src="icons/icon-192.png" alt="">
   <div class="txt"><b>앱으로 설치하기</b><span id="apphow">설치하면 바탕화면 아이콘으로 바로 열려요.</span></div>
