@@ -6,6 +6,7 @@ import { join, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { joinPage, teachPage, boardPage, policyPage } from './pages.mjs';
 import { guidePage } from './guide.mjs';
+import { teacherGuidePage } from './tguide.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = JSON.parse(readFileSync(join(here, 'site.json'), 'utf8'));
@@ -313,6 +314,7 @@ ${site.draft ? '<div class="draft">미리보기 — 아직 공개하지 않은 �
   <p class="pen">보고, 끌어 보고, 다시 생각하기</p>
   <img class="vine" src="brand/vine.svg" alt="">
 </header>
+<div class="nt-wrap"><div id="notice" data-who="teacher"></div><script src="notice.js" defer></script></div>
 
 <section class="app" id="app" aria-label="앱으로 설치하기">  <img src="icons/icon-192.png" alt="">
   <div class="txt"><b>앱으로 설치하기</b><span id="apphow">설치하면 바탕화면 아이콘으로 바로 열려요.</span></div>
@@ -335,7 +337,7 @@ ${site.draft ? '<div class="draft">미리보기 — 아직 공개하지 않은 �
     <h2>수업 열기</h2>
     <div id="tguest"><p>구글로 로그인해 과목 수업방을 만들어요.</p></div>
     <div id="tmine" class="mine" hidden></div>
-    <div class="links"><a class="btn main wide" href="teach.html" id="tgo">구글로 로그인하고 시작하기</a><a class="btn" href="guide.html">학생 쪽 화면 보기</a></div>
+    <div class="links"><a class="btn main wide" href="teach.html" id="tgo">구글로 로그인하고 시작하기</a><a class="btn" href="teacher-guide.html">선생님 사용 안내</a><a class="btn" href="guide.html">학생 쪽 화면 보기</a></div>
     <details><summary>수업방 없이 화면만 띄울 때</summary>
       <p>자료 카드의 <b>선생님 화면</b>에는 장마다 발표자 메모(발문·예시 답·지도 유의점)가 있어요.</p>
       <p><kbd>S</kbd> 발표자 화면 · <kbd>→</kbd> 다음 단계 · <kbd>F</kbd> 전체 화면 · <kbd>C</kbd> 판서 · <kbd>B</kbd> 칠판 · <kbd>Esc</kbd> 한눈에 보기</p>
@@ -445,6 +447,7 @@ ${units.map((u, i) => { const p = units[i - 1]; return (!p || p.subject !== u.su
 `;
 writeFileSync(join(here, 'index.html'), html);
 writeFileSync(join(here, 'guide.html'), guidePage(site));
+writeFileSync(join(here, 'teacher-guide.html'), teacherGuidePage(site));
 writeFileSync(join(here, 'join.html'), joinPage(site, units));
 writeFileSync(join(here, 'teach.html'), teachPage(site, units));
 writeFileSync(join(here, 'board.html'), boardPage(site, units));

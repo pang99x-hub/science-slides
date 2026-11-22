@@ -1784,6 +1784,23 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 @keyframes pr-fade { 0% { opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 @media print { .pr-bar, .pr-sbar, .pr-timer, .pr-go, .pr-call, .pr-toast, .pr-ptr, .pr-shield, .pr-attn { display: none !important; } }
 
+/* «⋯ 더보기» 판(2026-11-22): 잘 안 쓰는 도구를 이름과 함께 모은다(core.js) */
+.tb-pop { position: fixed; z-index: 81; display: flex; flex-direction: column; gap: 2px; min-width: 200px; padding: 6px; border-radius: 16px; background: var(--paper-2); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.tb-pop[hidden] { display: none; }
+.tb-pop button { display: flex; align-items: center; gap: 10px; width: 100%; height: 42px; padding: 0 14px 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; font: 600 15px/1 var(--f-body); }
+.tb-pop button:hover { background: var(--accent-soft); }
+.tb-pop button:focus-visible { outline: 3px solid var(--accent); }
+.tb-pop svg { width: 20px; height: 20px; flex: none; }
+.tb-pop .tb-label { display: inline; white-space: nowrap; }
+.tb-pop .tb-names[aria-pressed="true"] { background: transparent; color: var(--ink); }
+.toolbar .tb-more[aria-expanded="true"] { background: var(--accent-soft); }
+@media (max-width: 600px) and (orientation: portrait) { .tb-pop .tb-names { display: none; } }
+/* 휴대폰 세로: 이름 보기를 켜 두었어도 아래 가로 막대는 그림만(위 .toolbar.labeled 규칙보다 뒤에 둔다) */
+@media (max-width: 600px) and (orientation: portrait) {
+  .toolbar.labeled button, .toolbar.labeled a.home { width: 40px; padding: 0; justify-content: center; }
+  .toolbar.labeled .tb-label { display: none; }
+}
+
 /* ===================== 1-1 과학의 기본량 ===================== */
 /* 공통 틀은 통합과학2 3-2 unit.css의 공통 부분(막대·부품함·지금 할 것·이론 장·해 볼 일·뒤집기 카드·미니 게임·사건 파일)을 가져왔다. */
 :root { --e-light: #f5cf3a; --e-light-ink: #8a6a00; --e-sound: #f29bc7; --e-sound-ink: #a3326b; --good: #2f9e5b; --good-soft: #d7f0df; --risk: #d9483b; --risk-soft: #fbe0dc; --sense: #2a8fb8; --sense-soft: #d6eef7; }
@@ -2865,7 +2882,7 @@ section.ex .xp-panel { gap: 14px; }
 <script src="../../../lib/chalk.08931f9674.js"></script>
 <script src="../../../lib/gsap.92bb9a9647.js"></script>
 <script src="../../../lib/split.419f7027a5.js"></script>
-<script src="../../../lib/core.1f7435e586.js"></script>
+<script src="../../../lib/core.413cbfb6aa.js"></script>
 <script src="../../../lib/qr.18ae399f81.js"></script>
 <script src="../../../lib/wordcloud.16b95eca01.js"></script>
 <script>/* 모둠 활동(공용, 2026-10-31): 모둠 짜기 · 모둠 판(같은 모둠끼리 한 판을 같이 고친다) · 모둠 판 보기 · 발표 · 제출본.
@@ -5082,7 +5099,8 @@ section.ex .xp-panel { gap: 14px; }
   })();
   const UP = '❤️', DOWN = '💔';
   const hashW = (w) => [...w].reduce((h, ch) => Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0, 2166136261);   // 같은 낱말은 늘 같은 색·같은 출발 방향                       // 낱말 공감·반대(공감은 구름 글씨를 키우고 반대는 줄인다)
-  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6"/><path d="M18 14.5c1.9.8 3 2.9 3 5.5"/></svg>';
+  // 수업방 단추: 문(2026-11-22 — 사람 모양은 «모둠»과 헷갈렸다)
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><path d="M3.5 21h17"/><path d="M14.5 12.5h.01"/></svg>';
 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -5759,7 +5777,7 @@ section.ex .xp-panel { gap: 14px; }
       const I = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
       if (!box) {
         box = el('div', 'tool-cls'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', '수업 도구');
-        box.innerHTML = `<button type="button" data-t="summon" data-label="모두 이리로" title="모두 이리로: 다른 곳을 보던 학생까지 지금 장으로">${I('<path d="M12 3v11"/><path d="M7 9l5 5 5-5"/><path d="M5 20h14"/>')}</button>
+        box.innerHTML = `<button type="button" data-t="summon" data-label="모두 이리로" title="모두 이리로: 다른 곳을 보던 학생까지 지금 장으로">${I('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')}</button>
           <button type="button" data-t="attention" data-label="주목" title="주목: 학생 화면을 «선생님을 보세요»로 가리기">${I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</button>
           <button type="button" data-t="word" data-label="한 낱말" title="한 낱말 묻기">${I('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/>')}</button>
           <button type="button" data-t="groups" data-label="모둠" title="모둠 짜기·모둠 판">${I('<circle cx="8.5" cy="8" r="2.6"/><circle cx="15.5" cy="8" r="2.6"/><path d="M3.5 19c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6"/><path d="M13.6 14.6c.6-.2 1.2-.2 1.9-.2 2.8 0 5 1.8 5 4.6"/>')}</button>
@@ -6294,22 +6312,22 @@ section.ex .xp-panel { gap: 14px; }
     { let sc = ''; try { sc = ROLE === 'teacher' ? ((signedIn() || {}).school || localStorage.getItem(SCHOOL_KEY) || '') : (localStorage.getItem(SCHOOL_KEY) || ''); } catch { /* 처음 */ } setBrand(sc); }
     const bar = document.querySelector('.toolbar');
     if (bar) {
-      // 묶음 사이 구분선: 판서 | 보기 | 수업방
-      const ov = bar.querySelector('[data-tool="overview"]'); if (ov) bar.insertBefore(el('i', 'tb-sep'), ov);
-      bar.appendChild(el('i', 'tb-sep'));
+      // 묶음(2026-11-22 정리): 판서 | 수업 도구(수업 중에만, tools()가 수업방 단추 앞에 끼움) · 수업방 | 보기 | ⋯ 더보기(core.js)
+      const ov = bar.querySelector('[data-tool="overview"]');
       const btn = el('button', 'tool-room', ICON);
       btn.type = 'button';
       btn.title = ROLE === 'teacher' ? '수업방 열기' : '수업방 들어가기';
       btn.dataset.label = ROLE === 'teacher' ? '수업방 설정' : '수업방';
       btn.setAttribute('aria-label', btn.title);
       btn.onclick = () => { btn.blur(); if (ROLE === 'teacher') ui.panel(); else if (!room) ui.joinBox(); };
-      bar.appendChild(btn);
+      if (ov) { bar.insertBefore(el('i', 'tb-sep'), ov); bar.insertBefore(btn, ov); bar.insertBefore(el('i', 'tb-sep'), ov); }
+      else { bar.appendChild(el('i', 'tb-sep')); bar.appendChild(btn); }
       // 선생님 화면: 지금 차시·장을 붙여 선생님 게시판(오류 신고·요청·의견)으로
       if (ROLE === 'teacher') {
         const fb = el('button', 'tool-board', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>');
         fb.type = 'button'; fb.dataset.label = '의견·오류 남기기'; fb.title = '이 장에 의견·오류 남기기(선생님 게시판)'; fb.setAttribute('aria-label', fb.title);
         fb.onclick = () => { fb.blur(); window.open(`${BASE}/board.html?lesson=${encodeURIComponent(LESSON)}&slide=${Reveal.getIndices().h + 1}${passApi}`, '_blank', 'noopener'); };
-        bar.appendChild(fb);
+        bar.appendChild(fb);   // core.js가 «⋯ 더보기» 판으로 옮긴다
       }
     }
     for (const ev of ['slidechanged', 'fragmentshown', 'fragmenthidden']) Reveal.on(ev, onLocalMove);

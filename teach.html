@@ -156,8 +156,9 @@ select { height: 48px; max-width: 100%; min-width: 0; }
     <h1>선생님 페이지</h1>
     <p class="muted">과목마다 수업방을 하나 만들고, <b>과목 링크</b>를 반 클래스룸에 한 번 올려 두세요.</p>
   </header>
+  <div id="notice"></div><script src="notice.js" defer></script>
   <style>.tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin-bottom: 4px; padding-bottom: 4px; } .tabs .btn { flex: 0 0 auto; white-space: nowrap; } @media (max-width: 720px) { .tabs { gap: 5px; } .tabs .btn { min-height: 38px; padding: 0 11px; font-size: 14px; } } @media (max-width: 560px) { .tabs { gap: 2px; } .tabs .btn { flex: 1 1 auto; padding: 0 3px; font-size: min(13px, 2.9vw); letter-spacing: -.03em; } } .tabs[hidden], .tabp[hidden] { display: none; } .tabp { display: contents; } .tabs .btn[aria-selected="true"] { background: var(--ink); color: var(--paper-2); }</style>
-  <div class="tabs" id="tabs" role="tablist" aria-label="선생님 페이지 메뉴" hidden><button class="btn" type="button" role="tab" data-tab="rooms">수업 열기</button><button class="btn" type="button" role="tab" data-tab="box">내 수업</button><button class="btn" type="button" role="tab" data-tab="stats">수업 통계</button></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="선생님 페이지 메뉴" hidden><button class="btn" type="button" role="tab" data-tab="rooms">수업 열기</button><button class="btn" type="button" role="tab" data-tab="box">내 수업</button><button class="btn" type="button" role="tab" data-tab="wall">의견판</button><button class="btn" type="button" role="tab" data-tab="stats">수업 통계</button></div>
   <div class="tabp" data-tab="me">
   <div class="card" id="me">
     <h2 id="mehead">선생님 로그인</h2>
@@ -236,6 +237,10 @@ select { height: 48px; max-width: 100%; min-width: 0; }
     <style>#boxpick .grow { flex: 1 1 240px; } #boxpick .subj { flex: 0 1 170px; } #boxpick .btn { flex: 0 0 auto; min-height: 48px; } #boxlist .acts { flex: 1 1 100%; display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; } #boxlist .acts .btn { flex: 0 0 auto; white-space: nowrap; } @media (max-width: 720px) { #boxlist .acts { gap: 4px; } #boxlist .acts .btn { padding: 0 9px; font-size: 13px; } } #boxlist .row.hit { outline: 3px solid var(--hl); outline-offset: 4px; border-radius: 6px; }</style>
     <div class="form" id="boxpick"><label class="subj">과목<select id="boxsubj"></select></label><label class="grow">단원<select id="boxunit"></select></label><label class="grow">차시<select id="boxlesson"></select></label><button class="btn main" type="button" id="boxadd">내 수업에 담기</button></div>
     <p class="small" id="boxmsg" aria-live="polite"></p>
+<style>#boxlist .acts { overflow: visible !important; } .bmore { position: relative; border-top: 0; padding-top: 0; } .bmore > summary.btn, .bmore[open] > summary.btn { margin: 0; color: var(--ink); border-color: var(--ink); background: var(--paper-2); font-size: 18px; letter-spacing: 1px; } .bmore[open] > summary.btn { background: var(--accent-soft, #dfeee6); } .bmore > summary { list-style: none; cursor: pointer; min-width: 40px; justify-content: center; } .bmore > summary::-webkit-details-marker { display: none; } .bmore[open] > summary { background: var(--accent-soft, #dfeee6); }
+.bmenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 190px; display: flex; flex-direction: column; padding: 6px; background: #fff; border: 1.5px solid var(--ink, #1b2333); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink, #1b2333); }
+.bmenu > * { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none; font: 600 14px/1.2 var(--f-body, inherit); color: var(--ink, #1b2333); text-decoration: none; text-align: left; cursor: pointer; white-space: nowrap; }
+.bmenu > *:hover { background: var(--accent-soft, #dfeee6); } .bmenu .bdel { color: #b42318; border-top: 1px solid var(--rule, #c3cecd); border-radius: 0 0 8px 8px; margin-top: 4px; }</style>
     <div id="boxlist" class="stack"></div>
   </div>
   </div>
@@ -252,6 +257,37 @@ select { height: 48px; max-width: 100%; min-width: 0; }
     <p class="small" id="browsemsg" aria-live="polite"></p>
   </div>
   </div>
+  <div class="tabp" data-tab="wall">
+<style>.wallintro .wi-grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: 12px; margin: 10px 0 12px; } .wallintro figure { margin: 0; } .wallintro img { width: 100%; border: 1.5px solid var(--ink, #1b2333); border-radius: 12px; display: block; background: #fff; } .wallintro figure:last-child img { max-height: 330px; width: auto; max-width: 100%; object-fit: contain; border-radius: 18px; border-width: 4px; } .wallintro figcaption { font-size: 13px; color: #4b566a; margin-top: 4px; } .wallintro .wi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .wallintro .wi-two > div { border: 1px solid var(--rule, #c3cecd); border-radius: 12px; padding: 10px 14px; background: #fff; } .wallintro .wi-two p { margin: 4px 0 0; font-size: 14px; color: #39445a; } @media (max-width: 640px) { .wallintro .wi-grid, .wallintro .wi-two { grid-template-columns: 1fr; } }</style>
+  <div class="card wallintro" hidden>
+    <h2>의견판이 뭔가요?</h2>
+    <p class="muted">학생들이 <b>휴대폰으로 생각을 카드에 적어 붙이면</b>, 선생님 화면(프로젝터)에 바로 모여 보이는 판이에요. 패들릿과 비슷해요.</p>
+    <div class="wi-grid">
+      <figure><img src="guide/t-wall-board.webp" alt="선생님 화면: 학생 카드가 칸마다 모인 의견판" loading="lazy"><figcaption>선생님 화면 · 카드를 끌어 옮기고 비슷한 것끼리 묶어요</figcaption></figure>
+      <figure><img src="guide/t-wall-phone.webp" alt="학생 휴대폰: 내 생각 붙이기" loading="lazy"><figcaption>학생 휴대폰 · «＋ 내 생각 붙이기»</figcaption></figure>
+    </div>
+    <div class="wi-two">
+      <div><b>수업 안에서 쓰기</b><p>«내 수업»에서 차시를 <b>수정</b> → 편집기 «＋ 의견판»으로 장을 넣어요. 수업하다 그 장에 오면 반 학생 휴대폰에 판이 열려요. 반마다 판이 따로 남아요.</p></div>
+      <div><b>따로 열기</b><p>연수·학급회의처럼 차시 없이 쓸 때는 아래에서 질문만 적고 열어요. 참가자는 QR이나 참여 코드로 들어와요.</p></div>
+    </div>
+    <p class="small">다 쓴 판은 «⋯ → 내보내기»로 엑셀(CSV)이나 인쇄용으로 받을 수 있어요. <a href="teacher-guide.html#wall">자세한 사용법</a></p>
+  </div>
+  <div class="card" id="wallcard" hidden>
+    <h2>따로 열기 <span class="tag">연수 · 학급회의 · 아침 조회</span></h2>
+    <p class="small">차시 없이 판 하나만 열어요. 질문을 적고 «의견판 열기»를 누르면 새 창에 큰 화면(QR·참여 코드)이 떠요. 참가자는 로그인 없이 들어와 생각을 붙여요. 1년 동안 안 쓰면 저절로 닫혀요.</p>
+    <form class="form" id="wallmake"><label class="grow">질문<input type="text" id="wallq" maxlength="120" placeholder="예: 오늘 연수에서 가장 기억에 남는 것은?" autocomplete="off"></label><button class="btn main" type="submit" style="flex:0 0 auto;min-height:48px">의견판 열기</button></form>
+    <details class="fold wallopts" id="wallopt"><summary><span class="h2" style="font-size:16px">서식·설정</span><span class="opt" id="wallsum">담벼락 · 이름 없이 · 바로 공개</span></summary>
+      <div class="fold-body">
+        <div class="field"><span class="flabel">서식</span><div class="row" id="wallpre"></div></div>
+        <div class="field"><span class="flabel">칸</span><input type="text" id="wallcols" maxlength="130" placeholder="칸 이름을 쉼표로 나눠요 (비우면 담벼락 한 칸)" autocomplete="off" aria-label="칸 이름"></div>
+        <div class="field"><span class="flabel">참가자 이름</span><div class="row"><button class="btn small" type="button" data-wm="anon" aria-pressed="true">이름 없이</button><button class="btn small" type="button" data-wm="free" aria-pressed="false">이름 자유롭게 쓰기</button></div><span class="small">이름 자유롭게 쓰기: 참가자가 붙일 때 이름을 직접 적어요(20자까지). 연수처럼 서로 아는 자리에서 써요.</span></div>
+        <div class="field"><span class="flabel">설정</span><div class="row"><label class="ck"><input type="checkbox" id="wallblind">먼저 쓰고 보기</label><label class="ck"><input type="checkbox" id="wallok">확인 뒤 공개</label><label class="ck">1인 공감<select id="walllikes" aria-label="1인 공감 수"><option value="0">제한 없음</option><option value="1">1개</option><option value="3" selected>3개</option><option value="5">5개</option></select></label></div></div>
+      </div>
+    </details>
+    <p class="small" id="wallmsg" aria-live="polite"></p>
+    <div id="walls" class="stack"></div>
+  </div>
+  </div>
   <div class="tabp" data-tab="rooms">
   <div id="classes" class="stack"></div>
   <div class="card" id="makecard" hidden>
@@ -265,22 +301,8 @@ select { height: 48px; max-width: 100%; min-width: 0; }
     </form>
     <p class="small">가르치는 반은 쉼표로 나눠 적어요. 그러면 링크 하나를 여러 반이 함께 써요(비워 두면 반 하나). 번호를 받으면 수업 중 누가 들어왔는지 번호 칸으로 보여요(인원을 비우면 들어온 번호만). 모두 나중에 바꿀 수 있어요.</p>
   </div>
-  <div class="card" id="wallcard" hidden>
-    <h2>의견판 열기 <span class="tag">연수 · 학급회의</span></h2>
-    <p class="small">차시 없이 판 하나만 열어요. 참가자는 로그인 없이 참여 코드나 QR로 들어와 생각을 붙여요. 1년 동안 안 쓰면 저절로 닫혀요.</p>
-    <form class="form" id="wallmake"><label class="grow">질문<input type="text" id="wallq" maxlength="120" placeholder="예: 오늘 연수에서 가장 기억에 남는 것은?" autocomplete="off"></label><button class="btn main" type="submit" style="flex:0 0 auto;min-height:48px">의견판 열기</button></form>
-    <details class="fold wallopts" id="wallopt"><summary><span class="h2" style="font-size:16px">서식·설정</span><span class="opt" id="wallsum">담벼락 · 이름 없이 · 바로 공개</span></summary>
-      <div class="fold-body">
-        <div class="field"><span class="flabel">서식</span><div class="row" id="wallpre"></div></div>
-        <div class="field"><span class="flabel">칸</span><input type="text" id="wallcols" maxlength="130" placeholder="칸 이름을 쉼표로 나눠요 (비우면 담벼락 한 칸)" autocomplete="off" aria-label="칸 이름"></div>
-        <div class="field"><span class="flabel">참가자 이름</span><div class="row"><button class="btn small" type="button" data-wm="anon" aria-pressed="true">이름 없이</button><button class="btn small" type="button" data-wm="free" aria-pressed="false">이름 자유롭게 쓰기</button></div><span class="small">이름 자유롭게 쓰기: 참가자가 붙일 때 이름을 직접 적어요(20자까지). 연수처럼 서로 아는 자리에서 써요.</span></div>
-        <div class="field"><span class="flabel">설정</span><div class="row"><label class="ck"><input type="checkbox" id="wallblind">먼저 쓰고 보기</label><label class="ck"><input type="checkbox" id="wallok">확인 뒤 공개</label><label class="ck">1인 공감<select id="walllikes" aria-label="1인 공감 수"><option value="0">제한 없음</option><option value="1">1개</option><option value="3" selected>3개</option><option value="5">5개</option></select></label></div></div>
-      </div>
-    </details>
-    <p class="small" id="wallmsg" aria-live="polite"></p>
-    <div id="walls" class="stack"></div>
-  </div>
   <div class="card">
+    <p class="small" style="margin:0 0 6px"><a href="teacher-guide.html"><b>선생님 사용 안내</b> — 실제 화면으로 한 단계씩 보기 →</a></p>
     <details class="fold"><summary><span class="h2">이렇게 써요</span></summary>
       <div class="fold-body">
         <ol class="steps">
@@ -800,9 +822,10 @@ select { height: 48px; max-width: 100%; min-width: 0; }
         return '<div class="row" data-base="' + esc(d.base) + '"><b>' + esc(d.title) + '</b><span class="small">' + d.slides + '장 · ' + (day.getMonth() + 1) + '월 ' + day.getDate() + '일 저장' + (d.origin ? ' · 원작 ' + esc(d.origin) : '') + (d.shared ? ' · <b>공유 중</b>' : '') + '</span>' + (d.shared && d.post ? '<a class="btn small" data-post="' + d.post + '" href="board.html' + (pass ? '?' + pass.slice(1) : '') + '#p' + d.post + '">이야기 ❤️ ' + d.likes + ' · 💬 ' + d.comments + '</a>' : '')
           + '<span class="acts"><a class="btn small main" target="_blank" rel="noopener" href="' + boxUrl(d.base, '&box') + '">수업하기</a>'
           + '<a class="btn small" target="_blank" rel="noopener" href="' + boxUrl(d.base, '&box&edit') + '">수정</a>'
-          + '<a class="btn small" target="_blank" rel="noopener" href="' + boxUrl(d.base, '&box&save') + '">내려받기</a>'
-          + '<button class="btn small" type="button" data-share="' + (d.shared ? 0 : 1) + '">' + (d.shared ? '공유 끄기' : '공유하기') + '</button>'
-          + '<button class="btn small" type="button" data-del>삭제</button></span></div>';
+          + '<details class="bmore"><summary class="btn small" aria-label="더보기">⋯</summary><div class="bmenu">'   // 2026-11-22 «버튼들도 지저분하고»: 자주 안 쓰는 것은 ⋯ 안에
+          + '<a target="_blank" rel="noopener" href="' + boxUrl(d.base, '&box&save') + '">내려받기</a>'
+          + '<button type="button" data-share="' + (d.shared ? 0 : 1) + '">' + (d.shared ? '공유 끄기' : '선생님들께 공유하기') + '</button>'
+          + '<button type="button" class="bdel" data-del>삭제</button></div></details></span></div>';
       }).join('') : '<p class="small">아직 담은 수업이 없어요. 위에서 차시를 골라 내 수업에 담아 보세요.</p>';
       boxUnits().then(boxPick);
       if (focus) boxShow(focus, text);
@@ -846,6 +869,8 @@ select { height: 48px; max-width: 100%; min-width: 0; }
       boxCard(p, '내 수업에 담았어요. 수정을 누르면 편집기가 열려요.');
     }, function () { b.disabled = false; say('담지 못했어요. 인터넷 연결을 확인해 주세요.'); });
   }
+  // ⋯ 판: 밖을 누르면 닫는다
+  document.addEventListener('click', function (e) { [].forEach.call(document.querySelectorAll('.bmore[open]'), function (d) { if (!d.contains(e.target)) d.open = false; }); });
   document.getElementById('boxlist').onclick = function (e) {
     var row = e.target.closest('[data-base]');
     if (row && e.target.hasAttribute('data-share')) {   // 공유: 승인된 선생님 모두가 «자료 둘러보기»에서 보고 담아 간다
@@ -1065,6 +1090,7 @@ select { height: 48px; max-width: 100%; min-width: 0; }
     if (ok) { boxCard(); browseCard(); statsCard(); } else { document.getElementById('boxcard').hidden = document.getElementById('newcard').hidden = true; document.getElementById('browsecard').hidden = true; document.getElementById('statscard').hidden = true; }
     document.getElementById('makecard').hidden = !ok;
     document.getElementById('wallcard').hidden = !ok;
+    document.querySelector('.wallintro').hidden = !ok;
     document.getElementById('classes').hidden = !ok;
     if (ok) render(); else document.getElementById('classes').innerHTML = '';
   }

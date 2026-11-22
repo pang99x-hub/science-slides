@@ -672,6 +672,7 @@ export function teachPage(site, units) {
     <h1>선생님 페이지</h1>
     <p class="muted">과목마다 수업방을 하나 만들고, <b>과목 링크</b>를 반 클래스룸에 한 번 올려 두세요.</p>
   </header>
+  <div id="notice"></div><script src="notice.js" defer></script>
   <style>.tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin-bottom: 4px; padding-bottom: 4px; } .tabs .btn { flex: 0 0 auto; white-space: nowrap; } @media (max-width: 720px) { .tabs { gap: 5px; } .tabs .btn { min-height: 38px; padding: 0 11px; font-size: 14px; } } @media (max-width: 560px) { .tabs { gap: 2px; } .tabs .btn { flex: 1 1 auto; padding: 0 3px; font-size: min(13px, 2.9vw); letter-spacing: -.03em; } } .tabs[hidden], .tabp[hidden] { display: none; } .tabp { display: contents; } .tabs .btn[aria-selected="true"] { background: var(--ink); color: var(--paper-2); }</style>
   <div class="tabs" id="tabs" role="tablist" aria-label="선생님 페이지 메뉴" hidden><button class="btn" type="button" role="tab" data-tab="rooms">수업 열기</button><button class="btn" type="button" role="tab" data-tab="box">내 수업</button><button class="btn" type="button" role="tab" data-tab="stats">수업 통계</button></div>
   <div class="tabp" data-tab="me">
@@ -782,6 +783,7 @@ export function teachPage(site, units) {
     <p class="small">가르치는 반은 쉼표로 나눠 적어요. 그러면 링크 하나를 여러 반이 함께 써요(비워 두면 반 하나). 번호를 받으면 수업 중 누가 들어왔는지 번호 칸으로 보여요(인원을 비우면 들어온 번호만). 모두 나중에 바꿀 수 있어요.</p>
   </div>
   <div class="card">
+    <p class="small" style="margin:0 0 6px"><a href="teacher-guide.html"><b>선생님 사용 안내</b> — 실제 화면으로 한 단계씩 보기 →</a></p>
     <details class="fold"><summary><span class="h2">이렇게 써요</span></summary>
       <div class="fold-body">
         <ol class="steps">
