@@ -37,9 +37,9 @@
       + '<p class="nt-top"><span class="nt-tag">새 소식</span><span class="nt-date">' + esc(n.date || n.id) + '</span></p>'
       + '<h2>' + esc(n.title) + '</h2>' + items(n) + '</section>';
   }
-  function line(n, fresh, more) {
+  function line(n, fresh) {
     var acts = (n.link ? '<a class="btn small main" href="' + esc(n.link.href) + '">' + esc(n.link.text || '자세히 보기') + '</a>' : '')
-      + (more ? '<a class="btn small" href="teacher-guide.html#news">지난 소식 모두 보기</a>' : '');
+      + '<a class="btn small" href="board.html#news">지난 소식 모두 보기</a>';   // 2026-11-23 지난 소식은 «이야기 › 새 소식» 탭에
     return '<details class="nt-line" data-id="' + esc(n.id) + '"><summary>'
       + '<span class="nt-tag">새 소식</span><span class="nt-t">' + esc(n.title) + '</span>'
       + (fresh ? '<span class="nt-new">NEW</span>' : '') + '<span class="nt-date">' + esc(n.date || n.id) + '</span>'
@@ -54,7 +54,7 @@
     var n = mine[0], seen = '';
     if (!n) return;
     try { seen = localStorage.getItem(SEEN) || ''; } catch (e) { /* 막혀도 보인다 */ }
-    box.innerHTML = line(n, seen < n.id, all.length > 1);
+    box.innerHTML = line(n, seen < n.id);
     var d = box.firstChild;
     d.addEventListener('toggle', function () {
       if (!d.open) return;

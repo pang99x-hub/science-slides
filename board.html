@@ -144,6 +144,7 @@ select { height: 48px; max-width: 100%; min-width: 0; }
 </head>
 <style>
 .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 560px) { .kinds { flex: 1 1 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; } .kinds::-webkit-scrollbar { display: none; } .kinds .btn { flex: none; white-space: nowrap; } }   /* 폰에서는 게시판 단추를 옆으로 넘기는 한 줄 */
 .rm { cursor: pointer; } .rm .hd .meta { margin-left: auto; } .rl { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 15px; } .rl span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rn { font-style: normal; padding: 2px 7px; border-radius: 99px; background: var(--stamp); color: var(--paper-2); font: 700 12px/1.2 var(--f-body); }
 #detail.chat { display: grid; gap: 0; padding: 0; overflow: hidden; }
@@ -219,6 +220,7 @@ button.av { border: 0; padding: 0; cursor: pointer; } .hd b[data-note] { cursor:
 .th.sub { margin-left: 19px; padding-left: 21px; border-left: 2px solid var(--rule); border-bottom: 0; grid-template-columns: 32px minmax(0, 1fr); } .th.sub .av { width: 32px; height: 32px; font-size: 14px; }
 .th.main { padding-top: 8px; } .cform .av { opacity: .85; }
 .btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.nws { display: block; padding: 16px 18px; } .nws .nwt { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; } .nws .nwtag { font: 800 12px/1 var(--f-body); color: #fff; background: #1f7a4d; border-radius: 999px; padding: 5px 9px; } .nws h3 { margin: 0 0 6px; font-size: 18px; } .nws ul { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.55; }
 </style>
 <body>
 <div class="wrap">
@@ -229,7 +231,7 @@ button.av { border: 0; padding: 0; cursor: pointer; } .hd b[data-note] { cursor:
   </header>
   <div class="card" id="gate" hidden><div id="gatebox"></div></div>
   <div id="board" hidden class="stack">
-    <div class="row between"><div class="kinds" role="group" aria-label="게시판"><button class="btn small" type="button" data-b="talk">이야기<i id="tdot"></i></button><button class="btn small" type="button" data-b="help">오류·요청</button><button class="btn small" type="button" data-b="mine">내 글<i id="mdot"></i></button><button class="btn small" type="button" data-b="notes">쪽지<i id="ndot"></i></button></div><button type="button" id="nnew" aria-label="새 쪽지" title="새 쪽지" hidden>✏️</button></div>
+    <div class="row between"><div class="kinds" role="group" aria-label="게시판"><button class="btn small" type="button" data-b="talk">이야기<i id="tdot"></i></button><button class="btn small" type="button" data-b="news">새 소식<i id="wdot"></i></button><button class="btn small" type="button" data-b="help">오류·요청</button><button class="btn small" type="button" data-b="mine">내 글<i id="mdot"></i></button><button class="btn small" type="button" data-b="notes">쪽지<i id="ndot"></i></button></div><button type="button" id="nnew" aria-label="새 쪽지" title="새 쪽지" hidden>✏️</button></div>
     <p class="small" id="bmsg" aria-live="polite"></p>
     <form id="wform">
       <div id="write" class="th" hidden>
@@ -487,13 +489,13 @@ button.av { border: 0; padding: 0; cursor: pointer; } .hd b[data-note] { cursor:
     $('wav').innerHTML = av(ME);
     route();
   }
-  function press() { document.querySelectorAll('[data-b]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.b === S.board)); }); var nt = S.board === 'notes', nb = $('nnew'), my = S.board === 'mine'; nb.hidden = my; $('fq').hidden = !my; if (!my && S.q) { S.q = ''; $('fq').value = ''; }   // 내 글: 글쓰기 대신 찾기
+  function press() { document.querySelectorAll('[data-b]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.b === S.board)); }); var nt = S.board === 'notes', nb = $('nnew'), my = S.board === 'mine'; nb.hidden = my || S.board === 'news'; $('fq').hidden = !my; if (!my && S.q) { S.q = ''; $('fq').value = ''; }   // 내 글: 글쓰기 대신 찾기
      nb.title = nt ? '새 쪽지' : '글 쓰기'; nb.setAttribute('aria-label', nb.title); nb.onclick = nt ? finder : function () { compose(null, true); }; }   // ✏️(새 쪽지)는 쪽지일 때만, 단추 줄 오른쪽에
   function route() {
     var m = /^#p(\d+)$/.exec(location.hash), r = /^#r([pcn]\d+|u[0-9a-f]{24}|bot)$/.exec(location.hash), h = location.hash.slice(1);
     clearInterval(RT); $('detail').className = 'card'; document.body.classList.remove('inroom');
     if (r) return room(r[1]);
-    if (h === 'talk' || h === 'mine' || h === 'notes') { S.board = h; S.lesson = ''; }   // 짝대기 메뉴의 «이야기»·«내 글»·«쪽지»
+    if (h === 'talk' || h === 'mine' || h === 'notes' || h === 'news') { S.board = h; S.lesson = ''; }   // 짝대기 메뉴의 «이야기»·«내 글»·«쪽지»
     if (m) openPost(+m[1]); else { CUR = 0; $('detail').hidden = true; $('listv').hidden = false; press(); compose(); list(); }
   }
   addEventListener('hashchange', function () { if (sess()) route(); });
@@ -505,6 +507,7 @@ button.av { border: 0; padding: 0; cursor: pointer; } .hd b[data-note] { cursor:
   function forget() { MEM = {}; try { Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf(CACHE) === 0) sessionStorage.removeItem(k); }); } catch (e) {} }
   function list(more) {
     if (S.board === 'notes') return notes();
+    if (S.board === 'news') return news();
     if (!more) S.page = 0;
     // 서버가 멀어 왕복이 느리다: 이 탭에서 지난번에 받은 첫 쪽을 먼저 그리고, 새로 받으면 바꾼다(로그아웃하면 지운다)
     var ck = S.q || S.lesson || more ? '' : CACHE + S.board + S.sort, old = null;
@@ -522,6 +525,24 @@ button.av { border: 0; padding: 0; cursor: pointer; } .hd b[data-note] { cursor:
       after($('plist'));
       $('more').hidden = !j.more; unread(j.unread || 0, j);
     }
+  }
+  // 2026-11-23 «새소식은 이야기쪽 게시판에»: 운영자 공지(notice.json)를 «새 소식» 탭에 모은다. 글쓰기는 없다(공지는 notice.json으로만)
+  var SEEN = 'kkumteul:notice-seen';
+  function newsDot(all) { var top = all && all[0], seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) {} $('wdot').textContent = top && seen < top.id ? 'N' : ''; }
+  fetch('notice.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(newsDot).catch(function () {});
+  function news() {
+    $('lessonf').hidden = true; $('more').hidden = true; $('write').hidden = true;
+    $('plist').innerHTML = '<li class="empty">불러오는 중…</li>';
+    fetch('notice.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (all) {
+      if (S.board !== 'news') return;
+      $('plist').innerHTML = all.length ? all.map(function (n) {
+        return '<li class="bp nws"><p class="nwt"><span class="nwtag">새 소식</span><span class="small">' + esc(n.date || n.id) + '</span></p><h3>' + esc(n.title) + '</h3>'
+          + (n.items && n.items.length ? '<ul>' + n.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '')   // items는 운영자가 적는 글이라 <b>를 그대로 쓴다
+          + (n.link ? '<a class="btn small" href="' + esc(n.link.href) + '">' + esc(n.link.text || '자세히 보기') + '</a>' : '') + '</li>';
+      }).join('') : '<li class="empty">아직 새 소식이 없어요.</li>';
+      if (all[0]) try { localStorage.setItem(SEEN, all[0].id); } catch (e) {}
+      newsDot(all);
+    }).catch(function () { $('plist').innerHTML = '<li class="empty">새 소식을 불러오지 못했어요.</li>'; });
   }
   function filters() {
     document.querySelectorAll('[data-b]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.b === S.board)); b.onclick = function () { S.board = b.dataset.b; S.lesson = ''; filters(); if (location.hash) location.hash = ''; else route(); }; });

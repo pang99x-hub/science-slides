@@ -21,9 +21,9 @@ const TOOLS = [
 const SECTIONS = [
   { id: 'start', h: '시작하기', body: `
     <ol class="steps"><li>자료실 첫 화면에서 <b>구글로 로그인</b>해요. 처음이면 이름·학교를 적어 가입 신청을 하고, 승인되면 바로 써요(승인 알림을 받을 수도 있어요).</li>
-    <li>로그인하면 오른쪽 위 <b>☰ 메뉴</b>에서 선생님 페이지·이야기·쪽지·내 정보로 갈 수 있어요.</li>
-    <li>새 기능이 생기면 선생님 페이지와 첫 화면 위에 <b>새 소식</b> 카드가 떠요. «닫기»를 누르면 다음 소식까지 숨겨요.</li></ol>
-    ${fig('t-notice', '선생님 페이지 · 위쪽 «새 소식» 카드와 탭 넷(수업 열기 · 내 수업 · 의견판 · 수업 통계)')}` },
+    <li>로그인하면 오른쪽 위 <b>☰ 메뉴</b>에서 선생님 페이지·이야기·쪽지·내 정보·<b>사용 안내</b>로 갈 수 있어요.</li>
+    <li>새 기능이 생기면 선생님 페이지와 첫 화면 위에 <b>새 소식</b> 한 줄이 늘 떠 있어요. 누르면 내용이 펼쳐지고, 아직 안 본 소식에는 <b>NEW</b>가 붙어요. 지난 소식은 <b>이야기 › 새 소식</b> 탭에 모여 있어요.</li></ol>
+    ${fig('t-notice', '선생님 페이지 · 위쪽 «새 소식» 한 줄과 탭 넷(수업 열기 · 내 수업 · 의견판 · 수업 통계)')}` },
   { id: 'room', h: '수업방 만들기', body: `
     <p>수업방은 <b>과목마다 하나</b> 만들어요. 가르치는 반을 쉼표로 적으면 링크 하나를 여러 반이 함께 써요.</p>
     ${fig('t-make', '«수업 열기» 탭 아래 · 새 수업방 만들기', 'narrow')}
@@ -130,6 +130,14 @@ section.sec p { margin: 0; color: var(--ink-2); }
 .tg dt { font-weight: 700; } .tg dd { margin: 0; color: var(--ink-2); }
 .news h2 { margin: 0 0 10px; font: 800 26px/1.2 var(--f-display); }
 .foot { color: var(--ink-3); font-size: 14px; text-align: center; }
+.topnav > span { display: flex; align-items: center; gap: 8px; }
+.toc li { flex: none; } .toc a { white-space: nowrap; }
+/* 2026-11-23 «버튼이 널부러져있는데»: 폰에서는 위 단추를 한 줄로, 목차는 옆으로 넘기는 한 줄(위에 붙음) */
+@media (max-width: 720px) {
+  .topnav { flex-wrap: nowrap; } .topnav .btn { min-height: 40px; padding: 0 12px; font-size: 14px; white-space: nowrap; } .topnav img { height: 40px; margin-block: -8px -4px; }
+  .toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-inline: -16px; padding: 8px 16px; background: var(--paper, #f3f5f4); border-bottom: 1px solid var(--rule, #c3cecd); }
+  .toc::-webkit-scrollbar { display: none; }
+}
 @media (max-width: 720px) { .two, .two.w21 { grid-template-columns: 1fr; } .tg dl { grid-template-columns: 1fr; gap: 0 0; } .tg dd { margin-bottom: 6px; } }
 </style>
 </head>
@@ -140,10 +148,9 @@ section.sec p { margin: 0; color: var(--ink-2); }
     <h1>선생님 사용 안내</h1>
     <p class="lead">수업방을 만들어 수업하고, 내 수업을 고치고, 의견판과 통계를 쓰는 방법을 실제 화면으로 보여 드려요. 필요한 곳만 골라 보세요.</p>
   </header>
-  <ul class="toc">${SECTIONS.map((s, i) => `<li><a href="#${s.id}"><span>${i + 1}</span>${s.h}</a></li>`).join('')}<li><a href="#news"><span>★</span>새 소식</a></li></ul>
+  <ul class="toc">${SECTIONS.map((s, i) => `<li><a href="#${s.id}"><span>${i + 1}</span>${s.h}</a></li>`).join('')}<li><a href="board.html#news"><span>★</span>새 소식</a></li></ul>
 ${SECTIONS.map((s, i) => `  <section class="sec" id="${s.id}"><header><span class="no">${String(i + 1).padStart(2, '0')}</span><h2>${s.h}</h2></header>${s.body}
   </section>`).join('\n')}
-  <section class="news" id="news"><h2>새 소식</h2><div id="notice" data-mode="list"></div><script src="notice.js" defer></script></section>
   <p class="foot">궁금한 점이나 찾은 오류는 ☰ 메뉴 «이야기 → 오류·요청»에 남겨 주세요.</p>
 </div>
 </body>
