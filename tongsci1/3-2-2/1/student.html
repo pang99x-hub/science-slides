@@ -1350,9 +1350,27 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .qz-sums th { font-weight: 800; color: var(--ink-2); }
 @media print { .qz-bar, .qz-board, .qz-cover { display: none !important; } }
 
+/* 바로 여는 의견판(wall.js makeNow, 2026-11-27): 장 위 덮개 안 1920×1080 판을 화면에 맞춰 줄인다. 도구 막대(z 40)는 위에 남는다 */
+.wl-now { position: fixed; inset: 0; z-index: 38; overflow: hidden; background: var(--paper); }
+.wl-now[hidden] { display: none; }
+.wl-now > .wl-sec { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+.wl-now > .wl-sec > .wl { padding: 64px 72px 72px 128px; }
+.wl-now .wl-meta-e { top: 64px; }
+.wl-now h2, .wl-now h3, .wl-now p { text-transform: none; }
+.wl-btn.wl-close { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+/* 바로 열기 설정 창(수업방 덮개 안) */
+.wl-nf { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.wl-nf label > span, .wl-nf legend { display: block; margin-bottom: 6px; font-weight: 700; color: var(--ink-2); }
+.wl-nf .rc-input { width: 100%; box-sizing: border-box; font: 600 20px/1.3 var(--f-body); letter-spacing: 0; text-align: left; }
+.wl-nf-pre { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-nf-pre button { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--paper-2); color: var(--ink); font: 600 15px var(--f-body); cursor: pointer; }
+.wl-nf-pre button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wl-nf-ck { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.wl-nf-ck input { width: 20px; height: 20px; flex-shrink: 0; }
+
 /* ---------- 의견판(wall.js, 2026-11-18): 장 안 선생님 판(1920×1080 기준) · 학생 휴대폰 덮개(.wl-m) · 크게(.wl-focus) ----------
    판 바탕·글씨·단추 색은 장 색 변수(--paper·--grid·--ink·--accent·--stamp·--hl)를 따르고, 카드만 포스트잇 색(칸마다 하나: --wl-h 칸 머리 · --wl-c 카드 · --wl-i 칸 글씨 · --wl-m 카드 아래 글씨) */
-.reveal .slides section.wl-sec > .wl {
+.reveal .slides section.wl-sec > .wl, .wl-now > .wl-sec > .wl {
   position: absolute; inset: 0; z-index: 1; box-sizing: border-box; padding: 74px 72px 84px 128px;   /* 위는 수업방 배지(오른쪽 위 고정), 아래는 장 번호·넘김 화살표 자리 */ display: flex; flex-direction: column; gap: 20px;
   background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 37px 37px;
   font-family: var(--f-body); color: var(--ink); text-align: left; --wl-fs: 26px;
@@ -1364,7 +1382,7 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-brand { display: flex; align-items: center; gap: 13px; flex-shrink: 0; }
 .wl-logo { width: 44px; height: 44px; border-radius: 12px; background: var(--hl); border: 4px solid var(--ink); box-sizing: border-box; }
 .wl-brand span, .wl-pen { font-family: var(--f-pen); font-size: 40px; line-height: 1; }
-.reveal .wl-q { flex: 1 1 auto; margin: 0; font: 800 44px/1.22 var(--f-display); letter-spacing: -.5px; }
+.reveal .wl-q, .wl-now .wl-q { flex: 1 1 auto; margin: 0; font: 800 44px/1.22 var(--f-display); letter-spacing: -.5px; }
 .wl-meta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .wl-pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 999px; font: 600 21px var(--f-body); white-space: nowrap; }
 .wl-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #2f9e6b; }
@@ -1396,7 +1414,7 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-cols { flex: 1 1 auto; min-height: 0; display: grid; gap: 28px; }
 .wl-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; min-width: 0; }
 .wl-colhead { display: flex; align-items: center; gap: 12px; padding: 12px 21px; background: var(--wl-h); border-radius: 18px; }
-.reveal .wl-colhead h3 { margin: 0; flex: 1 1 auto; font: 700 27px var(--f-body); color: var(--ink); }
+.reveal .wl-colhead h3, .wl-now .wl-colhead h3 { margin: 0; flex: 1 1 auto; font: 700 27px var(--f-body); color: var(--ink); }
 .wl-colhead > span { font: 600 20px var(--f-body); color: var(--wl-i); }
 .wl-colhead .wl-pg { padding-left: 10px; border-left: 2px solid rgba(29, 36, 51, .2); }
 .wl-nav { width: 52px; height: 52px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .6); color: var(--ink); display: grid; place-items: center; }
@@ -1407,7 +1425,7 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-one .wl-list { columns: 3 380px; }
 .wl-wall .wl-card, .wl-one .wl-card { break-inside: avoid; margin-bottom: 18px; }
 .wl-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 21px 13px; background: var(--wl-c); border-radius: 21px; box-shadow: 0 1px 0 rgba(29, 36, 51, .06), 0 8px 18px rgba(29, 36, 51, .08); }
-.reveal .wl-text { margin: 0; font: 500 var(--wl-fs)/1.45 var(--f-body); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.reveal .wl-text, .wl-now .wl-text { margin: 0; font: 500 var(--wl-fs)/1.45 var(--f-body); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
 .wl-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 500 calc(var(--wl-fs) * .74) var(--f-body); color: var(--wl-m); }
 .wl-likes { display: inline-flex; align-items: center; gap: 6px; color: var(--stamp); font-weight: 700; }
 .wl-likes svg { width: 1.15em; height: 1.15em; }
@@ -1452,7 +1470,7 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-hero { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; gap: 90px; padding: 20px 40px 20px 20px; }
 .wl-hero-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: 34px; min-width: 0; }
 .wl-tag { align-self: flex-start; padding: 8px 22px; background: var(--hl); border-radius: 999px; font: 40px/1.1 var(--f-pen); }
-.reveal .wl-hq { margin: 0; font: 800 80px/1.22 var(--f-display); letter-spacing: -1px; }
+.reveal .wl-hq, .wl-now .wl-hq { margin: 0; font: 800 80px/1.22 var(--f-display); letter-spacing: -1px; }
 .wl-hcols { display: flex; flex-wrap: wrap; gap: 16px; }
 .wl-hcols span { padding: 13px 26px; border-radius: 18px; font: 700 29px var(--f-body); }
 .wl-hwho { display: flex; align-items: center; gap: 18px; margin: 4px 0 0; font: 400 27px var(--f-body); color: var(--ink-2); }
@@ -1578,7 +1596,7 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-stack[aria-expanded="true"] { background: var(--accent); }
 .wl-kids { display: flex; flex-direction: column; gap: 10px; margin: 0 0 6px 26px; padding-left: 16px; border-left: 3px dashed var(--wl-h); }
 .wl-card.wl-kid { padding: 12px 16px 10px; box-shadow: 0 4px 10px rgba(29, 36, 51, .07); }
-.reveal .wl-kid .wl-text { font-size: calc(var(--wl-fs) * .86); }
+.reveal .wl-kid .wl-text, .wl-now .wl-kid .wl-text { font-size: calc(var(--wl-fs) * .86); }
 .wl-card .wl-out { position: relative; z-index: 2; align-self: flex-start; height: 46px; border-radius: 12px; font: 600 17px var(--f-body) !important; }
 .wl-hit { cursor: grab; }
 .wl-card.wl-lift { opacity: .32; }
@@ -1601,7 +1619,7 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-layer { position: absolute; inset: 0; z-index: 8; display: flex; justify-content: center; align-items: flex-start; box-sizing: border-box; padding: 110px 72px 70px 128px; background: rgba(29, 36, 51, .4); }
 .wl-lbox { width: 1120px; max-height: 100%; box-sizing: border-box; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 28px 32px 32px; background: var(--paper-2); border-radius: 28px; box-shadow: 0 30px 70px rgba(29, 36, 51, .3); }
 .wl-lbox header { display: flex; align-items: center; gap: 18px; }
-.reveal .wl-lbox h3 { margin: 0; font: 800 36px var(--f-display); }
+.reveal .wl-lbox h3, .wl-now .wl-lbox h3 { margin: 0; font: 800 36px var(--f-display); }
 .wl-lbox header > span { flex: 1 1 auto; font: 500 19px/1.4 var(--f-body); color: var(--ink-2); }
 .wl-plist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .wl-plist button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 24px; border: 1.5px solid var(--rule); border-radius: 18px; background: var(--paper); color: var(--ink); text-align: left; }
@@ -4540,7 +4558,10 @@ section.lb.u-done .lb-def { display: none; }
    «14번 외 2명», 공감 합산, 누르면 펼치기·빼기). 마우스는 6px 끌면, 손가락은 0.3초 꾹 누른 뒤 끈다. 끌기가 어려우면 카드 «⋯»의 «칸 옮기기».
    «⋯» 메뉴의 «지난 판»(이 방에 남은 판 12개 → 다시 띄우기, 읽기 전용)과 «내보내기»(CSV 파일·인쇄용 화면, 방의 wboard로 받는다).
    편집기(edit.js)가 장의 data-wall을 고치면 Wall._rescan(장)으로 다시 읽는다. 판만 따로 쓰는 쪽(엔진/wall.html)도 이 파일을 그대로 쓰고,
-   이름 자유 판(conf.free)이면 쓰기 창에 «내 이름» 칸이 붙는다. */
+   이름 자유 판(conf.free)이면 쓰기 창에 «내 이름» 칸이 붙는다.
+   바로 여는 판(2026-11-27): 장을 미리 넣지 않아도 수업 중 도구 막대 «의견판»(room.js → Wall.now())으로 연다. 판 이름(sid)은 «now-…»,
+   선생님 화면은 장 위 덮개(.wl-now) 안 1920×1080 판, 학생은 같은 휴대폰 덮개. 쓰기가 열렸거나 선생님이 닫아 둔 동안(open·shut·timeup) 떠 있고,
+   선생님이 «닫기»를 누르면 쓰기 시간을 끄고 판을 떠나(open=false, shut=false) 모두 슬라이드로 돌아간다. 지난 판·내보내기는 같다. */
 (function () {
   'use strict';
   const reduce = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
@@ -4581,6 +4602,10 @@ section.lb.u-done .lb-def { display: none; }
   const writable = () => !!(S.conf && S.conf.open && (timeLeft() === null || timeLeft() > 0));
   const cur = () => (window.Reveal && Reveal.getCurrentSlide ? walls.get((Reveal.getCurrentSlide() || {}).dataset?.wallId) || null : null);
   const live = (B) => !!(B && on() && S.key && S.sid === B.sid);
+  let NOW = null;                          // 바로 연 판 B { sid, sec, cfg, root, wrap, k, now, off }
+  const isNow = (sid) => /^now-/.test(sid || '');
+  const nowShown = () => !!(NOW && !NOW.off && S.sid === NOW.sid && S.conf && (S.conf.open || S.conf.shut || S.conf.timeup));
+  const act = () => (nowShown() ? NOW : cur());                       // 지금 보이는 판: 바로 연 판이 떠 있으면 그것, 아니면 지금 장의 판
   const colsOf = (B) => (S.conf && live(B) ? S.conf.cols : B.cfg.cols) || [];
   const qOf = (B) => (S.conf && live(B) ? S.conf.q : B.cfg.q) || '';
 
@@ -4602,12 +4627,74 @@ section.lb.u-done .lb-def { display: none; }
       const root = h('div', 'wl'); root.setAttribute('role', 'region'); root.setAttribute('aria-label', '의견판: ' + cfg.q);
       sec.appendChild(root);
       const B = { sid, sec, cfg, root };
-      root.addEventListener('click', (e) => onBoardClick(B, e));
-      root.addEventListener('pointerdown', (e) => dragDown(B, e));
-      root.addEventListener('touchmove', (e) => { if (S.drag && S.drag.on) e.preventDefault(); }, { passive: false });   // 끄는 동안 손가락이 칸을 굴리지 않게
-      root.addEventListener('contextmenu', (e) => { if (teacher() && live(B) && e.target.closest('.wl-card')) e.preventDefault(); });   // 꾹 누르기 메뉴 막기
+      hook(B);
       walls.set(sid, B);
     });
+  }
+  function hook(B) {
+    const root = B.root;
+    root.addEventListener('click', (e) => onBoardClick(B, e));
+    root.addEventListener('pointerdown', (e) => dragDown(B, e));
+    root.addEventListener('touchmove', (e) => { if (S.drag && S.drag.on) e.preventDefault(); }, { passive: false });   // 끄는 동안 손가락이 칸을 굴리지 않게
+    root.addEventListener('contextmenu', (e) => { if (teacher() && live(B) && e.target.closest('.wl-card')) e.preventDefault(); });   // 꾹 누르기 메뉴 막기
+  }
+  // 바로 여는 판: 장 밖 덮개 하나(선생님만 보인다. 학생은 휴대폰 덮개를 쓴다)
+  function makeNow(sid, cfg) {
+    if (NOW && NOW.sid === sid) { NOW.cfg = cfg; return NOW; }
+    if (NOW) NOW.wrap.remove();
+    const wrap = h('div', 'wl-now'); wrap.hidden = true; wrap.setAttribute('data-prevent-swipe', '');
+    const sec = h('section', 'wl-sec present'), root = h('div', 'wl'); root.setAttribute('role', 'region'); root.setAttribute('aria-label', '의견판: ' + cfg.q);
+    sec.appendChild(root); wrap.appendChild(sec); document.body.appendChild(wrap);
+    wrap.addEventListener('keydown', (e) => { if (e.target.closest('input, textarea, select')) e.stopPropagation(); });
+    NOW = { sid, sec, cfg, root, wrap, k: 1, now: true, off: false };
+    hook(NOW);
+    return NOW;
+  }
+  const confCfg = (c) => ({ q: String((c && c.q) || '생각을 붙여 주세요'), cols: (c && c.cols) || [], blind: !!(c && c.blind), time: (c && c.time) || null, likes: c && c.likes != null ? c.likes : 3, approve: null });
+  function scaleNow() {
+    if (!NOW) return;
+    NOW.k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    NOW.sec.style.transform = `translate(-50%, -50%) scale(${NOW.k})`;
+  }
+  // 선생님이 «닫기»: 쓰기 시간을 끄고(알람이 다시 띄우지 않게) 쓰기를 연 뒤 판을 떠난다 → open·shut 모두 꺼져 학생 화면도 슬라이드로
+  function closeNow() {
+    if (!NOW) return;
+    NOW.off = true; S.menu = false; S.layer = null; S.seen = null;
+    if (on() && S.sid === NOW.sid) { wset({ time: 0 }); wset({ open: true }); wset({ leave: true }); }
+    paint();
+  }
+  // 도구 막대 «의견판»: 서식·질문·칸을 고르고 열기
+  const PRE = [['빈 담벼락', [], '생각을 붙여 주세요'], ['찬반 토론', ['찬성', '반대', '잘 모르겠다'], '이 주장에 찬성하나요, 반대하나요?'], ['예측 → 관찰 → 설명', ['예측', '관찰', '설명'], '어떤 일이 일어날까요? 왜 그럴까요?'],
+    ['출구 카드', ['오늘 배운 것', '궁금한 것'], '오늘 수업을 정리해요'], ['연수 소감', ['좋았던 점', '바라는 점', '실천할 것'], '오늘 연수는 어땠나요?']];
+  function nowForm() {
+    if (!R || !teacher()) return;
+    if (!on()) { toast('수업을 시작하면 열 수 있어요'); return; }
+    if (nowShown()) { R.closePanel && R.closePanel(); paint(); return; }   // 이미 떠 있다
+    const o = R.overlay(`<h2>의견판 바로 열기</h2><p class="rc-lead">학생 휴대폰에 «내 생각 붙이기»가 뜨고, 카드가 이 화면에 모여요. 닫으면 모두 슬라이드로 돌아가요.</p>
+      <form class="wl-nf"><fieldset class="wl-nf-pre"><legend>서식</legend>${PRE.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${i === 0}">${esc(p[0])}</button>`).join('')}</fieldset>
+        <label><span>질문</span><input class="rc-input wl-nf-q" maxlength="120" autocomplete="off" placeholder="${esc(PRE[0][2])}"></label>
+        <label><span>칸</span><input class="rc-input wl-nf-c" maxlength="130" autocomplete="off" placeholder="칸 이름을 쉼표로 나눠요 (비우면 담벼락 한 칸)"></label>
+        <label class="wl-nf-ck"><input type="checkbox" class="wl-nf-b">먼저 쓰고 보기 (내 카드를 붙여야 친구 카드가 보여요)</label>
+        <p class="rc-msg" aria-live="polite"></p>
+        <div class="rc-row"><button type="button" class="rc-btn" data-a="back">돌아가기</button><button type="submit" class="rc-btn main">열기</button></div></form>`);
+    const f = o.querySelector('.wl-nf'), q = f.querySelector('.wl-nf-q'), c = f.querySelector('.wl-nf-c'), msg = f.querySelector('.rc-msg');
+    const pres = [...f.querySelectorAll('[data-p]')];
+    pres.forEach((b) => { b.onclick = () => { const p = PRE[+b.dataset.p]; pres.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); c.value = p[1].join(', '); q.placeholder = p[2]; q.focus(); }; });
+    c.oninput = () => { const v = c.value.split(',').map((t) => t.trim()).filter(Boolean).join(','); pres.forEach((x) => x.setAttribute('aria-pressed', String(PRE[+x.dataset.p][1].join(',') === v))); };
+    f.querySelector('[data-a="back"]').onclick = () => R.closePanel();
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const cols = c.value.split(/[,，、\n]/).map((t) => t.trim()).filter(Boolean);
+      if (cols.length > 6) { msg.textContent = '칸은 6개까지예요'; c.focus(); return; }
+      if (cols.some((t) => t.length > 20)) { msg.textContent = '칸 이름은 20자까지예요'; c.focus(); return; }
+      if (!on()) { msg.textContent = '수업방에 다시 연결되면 열 수 있어요'; return; }
+      const cfg = { q: (q.value.trim() || q.placeholder).slice(0, 120), cols, blind: f.querySelector('.wl-nf-b').checked, time: null, likes: 3, approve: null };
+      R.closePanel();
+      const B = makeNow('now-' + Date.now().toString(36), cfg);
+      S.view = 'all'; S.one = 0; S.menu = false; S.layer = null;
+      enter(B);
+    };
+    setTimeout(() => q.focus(), 30);
   }
 
   // ---------- 방에 보내기 ----------
@@ -4626,6 +4713,7 @@ section.lb.u-done .lb-def { display: none; }
       if (m.off) { clear(); paint(); return true; }
       const same = S.key === m.key;
       S.key = m.key; S.sid = m.sid; setConf(m.conf);
+      if (isNow(m.sid)) { if (!NOW || NOW.sid !== m.sid) makeNow(m.sid, confCfg(m.conf)); else NOW.cfg = confCfg(m.conf); }
       S.cards = new Map(m.cards.map((c) => [c.id, c]));
       S.n = m.n; S.wait = m.wait || 0; S.people = m.people; S.lock = !!m.lock;
       if (m.liked) S.liked = new Set(m.liked);
@@ -4689,6 +4777,11 @@ section.lb.u-done .lb-def { display: none; }
   function draw() {
     scan();
     for (const B of walls.values()) { if (S.drag && S.drag.on && S.drag.B === B) { S.drag.dirty = true; continue; } drawBoard(B); }   // 끄는 동안은 판을 다시 그리지 않는다(놓으면 그린다)
+    if (NOW) {
+      const sh = teacher() && nowShown();
+      if (NOW.wrap.hidden === sh) { NOW.wrap.hidden = !sh; document.documentElement.classList.toggle('wl-now-on', sh); if (R && R.refresh) R.refresh(); }
+      if (sh) { if (S.drag && S.drag.on && S.drag.B === NOW) S.drag.dirty = true; else { scaleNow(); drawBoard(NOW); } }
+    }
     drawPhone();
     drawFocus();
     S.fresh.clear();
@@ -4751,7 +4844,7 @@ section.lb.u-done .lb-def { display: none; }
     // 머리 줄
     const meta = TL ? `<span class="wl-pill" title="들어온 학생 ${people}명 · 카드를 붙인 학생 ${S.people}명"><i class="wl-dot" aria-hidden="true"></i>${people}명 · 카드 ${S.n}장</span>${R.code ? `<span class="wl-code" aria-label="참여 코드">${esc(R.code())}</span>` : ''}
       <button type="button" class="wl-btn" data-a="sort" aria-pressed="${S.sort === 'like'}">공감순</button>
-      <button type="button" class="wl-btn icon" data-a="menu" aria-label="의견판 설정 더보기" aria-expanded="${S.menu}">${I.more}</button>` : '';
+      <button type="button" class="wl-btn icon" data-a="menu" aria-label="의견판 설정 더보기" aria-expanded="${S.menu}">${I.more}</button>${B.now ? '<button type="button" class="wl-btn wl-close" data-a="nowclose" title="판을 닫고 모두 슬라이드로">닫기</button>' : ''}` : '';
     const note = !R ? '수업방에서 열면 학생 카드가 모여요' : !on() ? '수업을 시작하면 판이 열려요' : !L ? '이 장으로 오면 판이 열려요' : '';
     // 쓰기 도구(선생님, 판이 열려 있을 때)
     const tl = timeLeft(), conf = S.conf || {};
@@ -4857,7 +4950,7 @@ section.lb.u-done .lb-def { display: none; }
   // 넘칠 때 한 화면 맞춤: 카드 글씨를 줄이되 실제 화면에서 약 15px 아래로는 안 줄이고, 그 뒤엔 칸 안에서 스크롤
   function fit(B) {
     const root = B.root, boxes = [...root.querySelectorAll('.wl-cards')];
-    const sc = (window.Reveal && Reveal.getScale && Reveal.getScale()) || 1;
+    const sc = B.now ? B.k || 1 : (window.Reveal && Reveal.getScale && Reveal.getScale()) || 1;
     const one = S.view === 'one', max = one ? 36 : 26, min = Math.min(max, Math.max(one ? 26 : 14, 15 / sc));   // 한 칸씩 크게는 크게 둔 채 스크롤
     const over = () => boxes.some((c) => c.scrollHeight > c.clientHeight + 2);
     let fs = max; root.style.setProperty('--wl-fs', fs + 'px');
@@ -4896,6 +4989,7 @@ section.lb.u-done .lb-def { display: none; }
     else if (a === 'unsel') { S.sel = null; S.more = null; }
     else if (a === 'sort') S.sort = S.sort === 'like' ? 'new' : 'like';
     else if (a === 'menu') S.menu = !S.menu;
+    else if (a === 'nowclose') { closeNow(); return; }
     else if (a === 'open') wset({ open: !(S.conf && S.conf.open) });
     else if (a === 'approve') wset({ approve: !S.conf.approve });
     else if (a === 'blind') wset({ blind: !S.conf.blind });
@@ -4940,13 +5034,13 @@ section.lb.u-done .lb-def { display: none; }
   }
   function dragStart(D) {
     D.on = true;
-    const r = D.el.getBoundingClientRect(), k = (window.Reveal && Reveal.getScale && Reveal.getScale()) || 1;
+    const r = D.el.getBoundingClientRect(), k = D.B.now ? D.B.k || 1 : (window.Reveal && Reveal.getScale && Reveal.getScale()) || 1;
     const g = D.el.cloneNode(true);
     g.querySelectorAll('.wl-tb, .wl-hit, .wl-acts, .wl-out').forEach((x) => x.remove());
     g.classList.remove('sel', 'focused', 'wl-new', 'wl-hold'); g.classList.add('wl-ghost'); g.setAttribute('aria-hidden', 'true');
     Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width / k + 'px', transform: `scale(${k}) rotate(-1.5deg)` });
     g.style.setProperty('--wl-fs', getComputedStyle(D.B.root).getPropertyValue('--wl-fs'));
-    (D.B.root.closest('.reveal') || document.body).appendChild(g);
+    (D.B.now ? D.B.wrap : D.B.root.closest('.reveal') || document.body).appendChild(g);
     D.ghost = g;
     D.el.classList.add('wl-lift'); D.el.classList.remove('wl-hold');
     D.B.root.classList.add('wl-dragging');
@@ -4992,7 +5086,7 @@ section.lb.u-done .lb-def { display: none; }
 
   // ---------- 크게(모든 화면, 그 자리에서 커진다) ----------
   function drawFocus() {
-    const B = cur(), want = S.focus && B && live(B) ? S.focus : null;
+    const B = act(), want = S.focus && B && live(B) ? S.focus : null;
     let o = document.querySelector('.wl-focus');
     if (!want) { if (o) o.hidden = true; S.focusShown = null; return; }
     if (!o) {
@@ -5068,7 +5162,7 @@ section.lb.u-done .lb-def { display: none; }
       const item = { m: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), col: M.col, text, ...(free ? { name } : {}) };
       outbox.put(item);
       const v = store.get(); v.d = null; store.set(v);
-      if (colsOf(cur() || {}).length) store.col(S.sid, M.col);
+      if (colsOf(act() || {}).length) store.col(S.sid, M.col);
       if (on() && S.key) R.send(postMsg(item));
       M.ta.value = ''; closeSheet();
     };
@@ -5090,7 +5184,7 @@ section.lb.u-done .lb-def { display: none; }
     return M;
   }
   function chipsDraw() {
-    const cols = colsOf(cur() || {});
+    const cols = colsOf(act() || {});
     M.root.querySelector('.wl-m-cols').hidden = !cols.length || !!M.edit;
     M.chips.innerHTML = cols.map((c, i) => `<button type="button" data-col="${i}" aria-pressed="${M.col === i}" style="${tint(PAL[i % PAL.length])}">${esc(c)}</button>`).join('');
   }
@@ -5098,7 +5192,7 @@ section.lb.u-done .lb-def { display: none; }
     const m = phone(), c = editId ? S.cards.get(editId) : null;
     if (!writable()) { toast('쓰기가 닫혔어요'); return; }
     m.edit = c ? c.id : null;
-    const d = store.get().d, cols = colsOf(cur() || {});
+    const d = store.get().d, cols = colsOf(act() || {});
     m.col = c ? c.col : d && Number.isInteger(d.col) ? d.col : store.col(S.sid);
     if (m.col >= cols.length) m.col = 0;
     m.ta.value = c ? c.text : (d && d.text) || '';
@@ -5115,7 +5209,7 @@ section.lb.u-done .lb-def { display: none; }
   }
   function closeSheet() { if (!M) return; M.sheet.hidden = true; M.edit = null; M.add.focus({ preventScroll: true }); }
   function drawPhone() {
-    const B = cur(), show = !teacher() && !!B && live(B);
+    const B = act(), show = !teacher() && !!B && live(B);
     if (!show) { if (M) { M.root.hidden = true; M.pill.hidden = true; } return; }
     const m = phone(), cols = colsOf(B), conf = S.conf || {};
     m.root.hidden = S.min; m.pill.hidden = !S.min;
@@ -5190,9 +5284,9 @@ section.lb.u-done .lb-def { display: none; }
   }
   function start() {
     scan();
-    if (!walls.size) return;
-    Reveal.on('slidechanged', slideChanged);
+    Reveal.on('slidechanged', slideChanged);                          // 의견판 장이 없어도 바로 여는 판이 있다
     Reveal.on('resize', () => { const B = cur(); if (B) fit(B); });
+    addEventListener('resize', () => { if (NOW && !NOW.wrap.hidden) { scaleNow(); fit(NOW); } });
     paint();
   }
   const ready = () => (window.Reveal && Reveal.isReady && Reveal.isReady() ? start() : setTimeout(ready, 120));
@@ -5208,6 +5302,8 @@ section.lb.u-done .lb-def { display: none; }
     _state(m) { if (!m.wall) { if (S.key) clear(); } else onMsg(m.wall); if (teacher()) enter(cur()); paint(); },
     _here() { if (teacher()) enter(cur()); },                          // 반 방 선생님이 수업을 (다시) 시작했다
     _refresh: () => paint(),
+    now: () => nowForm(),                                              // 도구 막대 «의견판»
+    get nowOpen() { return nowShown(); },
     // 편집기가 장의 data-wall을 고쳤다: 질문·칸·설정을 다시 읽어 그린다(없던 장이면 새로 찾는다)
     _rescan(sec) {
       const B = sec && walls.get(sec.dataset.wallId);
@@ -5795,7 +5891,7 @@ section.lb.u-done .lb-def { display: none; }
    반 고정 방: 선생님 페이지(teach.html)에서 만든 반 방(6자리)은 이 브라우저에 진행 열쇠가 저장돼 있어,
    교사용을 ?room=으로 열면 저절로 그 반 방에 붙고 «지금 차시»를 알린다. 학생은 클래스룸의 고정 링크(join.html)로
    들어와 선생님이 연 차시로 옮겨 가고, 선생님이 차시를 바꾸면 함께 옮겨 간다.
-   수업 도구(선생님, 수업 중): 왼쪽 도구 막대에 모두 이리로·주목·한 낱말·모둠·퀴즈 단추를 같은 모양으로 끼워 넣고,
+   수업 도구(선생님, 수업 중): 왼쪽 도구 막대에 모두 이리로·주목·한 낱말·의견판(바로 열기, wall.js Wall.now)·모둠·퀴즈 단추를 같은 모양으로 끼워 넣고,
    배지(또는 막대의 수업방 단추)로 여는 패널에는 참여 코드·현황·따라오기·학생 표시·잠금 같은 방 설정만 둔다.
    다른 화면: 학생 화면이 가려지거나(다른 앱·화면 잠금) 창이 초점을 잃으면(노트북에서 다른 창) 바로 방에 알리고,
    선생님 수업 화면에는 AWAY_S초 넘게 떠나 있는 학생(번호·이름, 익명 반이면 수만)이 몇 초째인지 뜬다.
@@ -6294,6 +6390,9 @@ section.lb.u-done .lb-def { display: none; }
       students: () => studentsNow() || 0,                          // 선생님: 이 수업에 들어온 학생 수
       who: () => { const w = room && (me.get(room.code) || me.mem); return w && w.num ? `${w.num}번${w.name ? ' ' + w.name : ''}으로 참여 중` : '이름 없이 참여 중'; },
       flash: (t) => ui.flash(t),
+      overlay: (html) => ui.overlay(html),                           // 바로 여는 판 설정 창
+      closePanel: () => ui.closePanel(),
+      refresh: () => ui.tools(),                                     // 도구 막대 «의견판» 눌림 표시
     });
     if (P()) P()._bind({
       role: ROLE, send,
@@ -6542,6 +6641,7 @@ section.lb.u-done .lb-def { display: none; }
         box.innerHTML = `<button type="button" data-t="summon" data-label="모두 이리로" title="모두 이리로: 다른 곳을 보던 학생까지 지금 장으로">${I('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')}</button>
           <button type="button" data-t="attention" data-label="주목" title="주목: 학생 화면을 «선생님을 보세요»로 가리기">${I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}</button>
           <button type="button" data-t="word" data-label="한 낱말" title="한 낱말 묻기">${I('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/>')}</button>
+          <button type="button" data-t="wall" data-label="의견판" title="의견판 바로 열기">${I('<rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><path d="M13 16.5h8M17 12.5v8"/>')}</button>
           <button type="button" data-t="groups" data-label="모둠" title="모둠 짜기·모둠 판">${I('<circle cx="8.5" cy="8" r="2.6"/><circle cx="15.5" cy="8" r="2.6"/><path d="M3.5 19c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6"/><path d="M13.6 14.6c.6-.2 1.2-.2 1.9-.2 2.8 0 5 1.8 5 4.6"/>')}</button>
           <button type="button" data-t="quiz" data-label="빠른 퀴즈" title="빠른 퀴즈 장으로">${I('<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>')}</button><i class="tb-sep"></i>`;
         const on = (t, f) => { box.querySelector(`[data-t="${t}"]`).onclick = (e) => { e.currentTarget.blur(); f(e); }; };
@@ -6551,6 +6651,7 @@ section.lb.u-done .lb-def { display: none; }
           state.attention = !state.attention; send({ t: 'attention', on: state.attention }); this.badge(); if (this.panelOpen) this.panelCounts();
         });
         on('word', () => (state.ask ? this.cloud() : this.askForm()));
+        on('wall', () => { if (W() && W().now) W().now(); });
         on('groups', () => { if (G()) G().panel(); });
         on('quiz', () => { if (Qz()) { this.closePanel(); Qz()._go(); } });
         bar.insertBefore(box, room0);
@@ -6558,6 +6659,7 @@ section.lb.u-done .lb-def { display: none; }
       box.hidden = false;
       const at = box.querySelector('[data-t="attention"]'); at.setAttribute('aria-pressed', String(!!state.attention)); at.title = state.attention ? '주목 풀기' : '주목: 학생 화면을 «선생님을 보세요»로 가리기';
       const wd = box.querySelector('[data-t="word"]'); wd.setAttribute('aria-pressed', String(!!(state.ask && state.ask.open))); wd.title = state.ask ? '낱말 구름 보기' : '한 낱말 묻기';
+      const wl = box.querySelector('[data-t="wall"]'); wl.hidden = !(W() && W().now); if (!wl.hidden) wl.setAttribute('aria-pressed', String(!!W().nowOpen));
       box.querySelector('[data-t="groups"]').hidden = !G();
       box.querySelector('[data-t="quiz"]').hidden = !(Qz() && Qz()._has && Qz()._has());
     },
