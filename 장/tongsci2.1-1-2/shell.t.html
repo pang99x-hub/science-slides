@@ -1450,6 +1450,8 @@ a.rc-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .wl-tb .wl-tb-big { padding: 0 18px; background: var(--hl); color: var(--ink); font: 700 19px var(--f-body); }
 .wl-pop { position: absolute; top: 72px; right: 0; min-width: 280px; padding: 12px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 12px 28px rgba(29, 36, 51, .2); font: 500 18px var(--f-body); color: var(--ink); }
 .wl-pop p { margin: 0 0 10px; color: var(--ink-2); }
+.wl-tb.wl-tbf { z-index: 20; bottom: auto; }   /* 판 위에 띄운 도구 줄(wall.js placeTb) */
+.wl-tbf.up .wl-pop { top: auto; bottom: 72px; }
 .wl-pop button { width: 100%; height: 52px; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); font: 600 18px var(--f-body); }
 .wl-rest { flex-shrink: 0; height: 56px; border: 2px dashed currentColor; border-radius: 16px; background: transparent; color: var(--wl-i); font: 600 20px var(--f-body); }
 .wl-note { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; padding: 12px 28px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 22px var(--f-body); white-space: nowrap; }
@@ -3393,6 +3395,7 @@ section.l1t .u-vid { z-index: 20; border-radius: 12px; }
   }
   function hook(B) {
     const root = B.root;
+    root.addEventListener('scroll', () => { const tb = root.querySelector(':scope > .wl-tbf'); if (tb) placeTb(B, tb); }, true);   // 칸을 굴리면 도구 줄도 따라간다
     root.addEventListener('click', (e) => onBoardClick(B, e));
     root.addEventListener('pointerdown', (e) => dragDown(B, e));
     root.addEventListener('touchmove', (e) => { if (S.drag && S.drag.on) e.preventDefault(); }, { passive: false });   // 끄는 동안 손가락이 칸을 굴리지 않게
@@ -3637,7 +3640,27 @@ section.l1t .u-vid { z-index: 20; border-radius: 12px; }
     root.classList.toggle('wl-empty', empty);
     root.innerHTML = `${empty ? '' : `<header class="wl-head"><div class="wl-brand"><i class="wl-logo" aria-hidden="true"></i><span>의견판</span></div><h2 class="wl-q">${esc(qOf(B))}</h2><div class="wl-meta">${meta}</div></header>`}
       ${empty && TL ? `<div class="wl-meta wl-meta-e">${meta}</div>` : ''}${body}${menu}${!empty && note ? `<p class="wl-note">${esc(note)}</p>` : ''}${TL ? layerHtml() : ''}`;
+    const tbf = liftTb(B);
     if (B.sec.classList.contains('present')) fit(B);
+    if (tbf) placeTb(B, tbf);
+  }
+  // 고른 카드의 도구 줄(크게·숨김·⋯)은 칸 스크롤 상자 밖, 판(.wl) 위에 띄운다: 상자 안에 두면 «⋯» 메뉴가 잘리고 상자가 넘쳐 카드 글씨까지 줄었다
+  function liftTb(B) {
+    const tb = B.root.querySelector('.wl-card.sel .wl-tb'); if (!tb) return null;
+    tb.dataset.id = tb.closest('.wl-card').dataset.id;
+    tb.classList.add('wl-tbf'); B.root.appendChild(tb);
+    return tb;
+  }
+  function placeTb(B, tb) {
+    const card = B.root.querySelector(`.wl-card.sel[data-id="${tb.dataset.id}"]`); if (!card) { tb.remove(); return; }
+    const rr = B.root.getBoundingClientRect(), k = rr.width / (B.root.offsetWidth || 1) || 1, cr = card.getBoundingClientRect();
+    const H = B.root.offsetHeight, th = tb.offsetHeight, pop = tb.querySelector('.wl-pop'), ph = pop ? pop.offsetHeight + 14 : 0;
+    const bottom = (cr.bottom - rr.top) / k, top = (cr.top - rr.top) / k;
+    const up = bottom - 20 + th + ph > H - 8 && top - th + 20 - ph > 8;      // 아래에 자리가 없으면 카드 위로
+    tb.classList.toggle('up', up);
+    tb.style.top = Math.max(8, Math.min(H - th - 8, up ? top - th + 20 : bottom - 20)) + 'px';
+    tb.style.right = Math.max(8, (rr.right - cr.right) / k + 13) + 'px';
+    tb.hidden = cr.bottom < rr.top || cr.top > rr.bottom;
   }
   // ---------- 지난 판(선생님): 이 방에 남은 판 목록 → 하나를 골라 판 위에 다시 띄운다(읽기 전용) ----------
   const day = (t) => new Date(t).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
@@ -3724,10 +3747,10 @@ section.l1t .u-vid { z-index: 20; border-radius: 12px; }
     if (Date.now() - S.noClick < 400) { e.preventDefault(); return; }   // 끌어 놓은 뒤 따라오는 누르기는 버린다
     const t = e.target.closest('button');
     if (!t || !teacher() || !live(B)) {                               // 빈 곳을 누르면 메뉴·고른 카드를 닫는다
-      if ((S.menu && !e.target.closest('.wl-menu')) || (S.sel && !e.target.closest('.wl-card.sel'))) { S.menu = false; S.sel = null; S.more = null; paint(); }
+      if ((S.menu && !e.target.closest('.wl-menu')) || (S.sel && !e.target.closest('.wl-card.sel, .wl-tbf'))) { S.menu = false; S.sel = null; S.more = null; paint(); }
       return;
     }
-    const card = t.closest('.wl-card'), id = card ? Number(card.dataset.id) : null, a = t.dataset.a;
+    const card = t.closest('.wl-card, .wl-tbf'), id = card ? Number(card.dataset.id) : null, a = t.dataset.a;
     if (a !== 'wipe') delete B.root.dataset.wipe;
     if (t.dataset.key) { ask(t.dataset.key, 'view'); paint(); return; }   // 지난 판 하나 고르기
     if (t.dataset.move != null) { R.send({ t: 'wmove', id, col: Number(t.dataset.move) }); S.more = null; S.sel = null; paint(); return; }
