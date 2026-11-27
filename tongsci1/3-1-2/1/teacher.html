@@ -4633,7 +4633,7 @@ section.mx31 .mx-out { min-height: 3.2em; }
     tb.classList.toggle('up', up);
     tb.style.top = Math.max(8, Math.min(H - th - 8, up ? top - th + 20 : bottom - 20)) + 'px';
     tb.style.right = Math.max(8, (rr.right - cr.right) / k + 13) + 'px';
-    tb.hidden = cr.bottom < rr.top || cr.top > rr.bottom;
+    tb.hidden = !!S.layer || cr.bottom < rr.top || cr.top > rr.bottom;   // 지난 판 목록·다시 보기가 떠 있으면 숨긴다
   }
   // ---------- 지난 판(선생님): 이 방에 남은 판 목록 → 하나를 골라 판 위에 다시 띄운다(읽기 전용) ----------
   const day = (t) => new Date(t).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
