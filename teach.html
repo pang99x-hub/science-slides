@@ -602,7 +602,7 @@ select { height: 48px; max-width: 100%; min-width: 0; }
 
   // ---- 선생님 로그인 카드: 로그인 전 / 가입 전·신청 / 승인 기다림 / 승인됨 ----
   function meMsg(t) { document.getElementById('memsg').textContent = t; }
-  var ST = { none: '가입 전', pending: '승인 기다림', denied: '신청이 받아들여지지 않음', revoked: '승인 해제됨' };
+  var MEST = { none: '가입 전', pending: '승인 기다림', denied: '신청이 받아들여지지 않음', revoked: '승인 해제됨' };
   function meCard() {
     var box = document.getElementById('mebox'), s = sess();
     if (!s) {
@@ -638,7 +638,7 @@ select { height: 48px; max-width: 100%; min-width: 0; }
       document.getElementById('pushme').onclick = function () { meMsg('알림을 켜는 중…'); pushOn().then(function () { meMsg('승인되면 이 기기로 알려 드릴게요.'); profCard(); }, function (err) { meMsg(err && err.message !== 'none' ? err.message : '이 브라우저에서는 알림을 켤 수 없어요. 아이폰은 홈 화면에 추가한 앱에서 켤 수 있어요.'); }); };
       document.getElementById('recheck').onclick = function () { meMsg('확인하는 중…'); syncMe().then(function () { meMsg(sess() && sess().status === 'approved' ? '승인됐어요!' : '아직 승인 전이에요.'); renderAll(); }); };
     } else {
-      box.innerHTML = '<p class="muted">' + who + ' · <b class="tag">' + (ST[s.status] || '가입 전') + '</b></p>'
+      box.innerHTML = '<p class="muted">' + who + ' · <b class="tag">' + (MEST[s.status] || '가입 전') + '</b></p>'
         + '<p class="muted">' + (s.status === 'revoked' ? '승인이 해제됐어요. 다시 쓰려면 관리하는 선생님께 문의하거나 다시 신청해 주세요.' : s.status === 'denied' ? '지난 신청이 받아들여지지 않았어요. 내용을 고쳐 다시 신청할 수 있어요.' : '수업방을 만들고 수업하려면 가입 신청을 해 주세요. 관리하는 선생님이 승인하면 바로 쓸 수 있어요.') + '</p>'
         + '<form class="form" id="signup"><label class="grow">이름<input type="text" id="su-name" maxlength="20" autocomplete="name" value="' + esc(s.name || '') + '"></label>'
         + '<label class="grow">학교<input type="text" id="su-school" maxlength="40" placeholder="예: 한민고등학교" autocomplete="organization"></label>'
