@@ -67,16 +67,16 @@
         if (seen < n.id) { seen = n.id; try { localStorage.setItem(SEEN, n.id); } catch (e) { /* 표시만 남는다 */ } }
         var x = d.querySelector('.nt-new'); if (x) x.remove();
       });
-      d.addEventListener('mouseenter', function () { hold = true; });
-      d.addEventListener('mouseleave', function () { hold = false; });
-      d.addEventListener('focusin', function () { hold = true; });
-      d.addEventListener('focusout', function () { hold = false; });
+      // 마우스가 올라가 있을 때만 멈춘다 — 누르면 남는 초점·폰 터치로 멈추면 닫은 뒤에도 다시 돌지 않았다(11/28)
+      d.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold = true; });
+      d.addEventListener('pointerleave', function () { hold = false; });
     }
     var hold = false;
     show(0);
     if (pool.length > 1) setInterval(function () {
       var d = box.firstChild;
-      if (hold || document.hidden || (d && d.open)) return;   // 펼쳐 읽는 중·손이 올라가 있을 때는 멈춘다
+      if (d && d.open) { hold = false; return; }
+      if (hold || document.hidden) return;   // 펼쳐 읽는 중·손이 올라가 있을 때는 멈춘다
       show(at + 1);
     }, 4000);
   }).catch(function () { /* 소식이 없어도 쪽은 그대로 */ });
