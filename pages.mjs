@@ -1375,13 +1375,15 @@ const BOARD_JS = String.raw`
     $('board').hidden = true;
     if (!s) {
       $('gate').hidden = false;
-      $('gatebox').innerHTML = '<p class="muted">가입 승인을 받은 선생님만 볼 수 있어요. 수업방과 같은 구글 계정으로 로그인해 주세요.</p><div id="gbtn"></div><p class="small" id="gmsg"></p>';
+      $('gatebox').innerHTML = '<p class="muted">가입 승인을 받은 선생님만 볼 수 있어요. 수업방과 같은 구글 계정으로 로그인해 주세요.</p><div id="gbtn"></div><p class="small" id="gmsg"></p><h2 class="nwhead" hidden>새 소식</h2><ul class="posts" id="pubnews"></ul>';
       googleButton($('gbtn'), function (who, err) { if (!who) { $('gmsg').textContent = err; return; } gate(); });
+      pubNews();
       return;
     }
     if (s.status !== 'approved') {
       $('gate').hidden = false;
-      $('gatebox').innerHTML = '<p class="muted">' + esc(s.email) + ' 계정은 아직 가입 승인 전이에요. <a href="teach.html">선생님 페이지</a>에서 가입 신청을 해 주세요.</p>';
+      $('gatebox').innerHTML = '<p class="muted">' + esc(s.email) + ' 계정은 아직 가입 승인 전이에요. <a href="teach.html">선생님 페이지</a>에서 가입 신청을 해 주세요.</p><h2 class="nwhead" hidden>새 소식</h2><ul class="posts" id="pubnews"></ul>';
+      pubNews();
       return;
     }
     $('gate').hidden = true; $('board').hidden = false;
@@ -1430,16 +1432,25 @@ const BOARD_JS = String.raw`
   var SEEN = 'kkumteul:notice-seen';
   function newsDot(all) { var top = all && all[0], seen = ''; try { seen = localStorage.getItem(SEEN) || ''; } catch (e) {} $('wdot').textContent = top && seen < top.id ? 'N' : ''; }
   fetch('notice.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(newsDot).catch(function () {});
+  var newsItem = function (n) {
+    // 2026-11-28 «게시판도 일단 제목만 보여주고 클릭하면 나오게»
+    return '<li class="bp nws"><details><summary><span class="nwtag">새 소식</span><span class="nwh">' + esc(n.title) + '</span><span class="small">' + esc(n.date || n.id) + '</span></summary><div class="nwb">'
+      + (n.items && n.items.length ? '<ul>' + n.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '')   // items는 운영자가 적는 글이라 <b>를 그대로 쓴다
+      + (n.link ? '<a class="btn small" href="' + esc(n.link.href) + '">' + esc(n.link.text || '자세히 보기') + '</a>' : '') + '</div></details></li>';
+  };
+  // 2026-11-28 «새소식은 누구나 볼 수 있어야지»: 로그인 전·승인 전 화면에도 새 소식을 펼쳐 둔다
+  function pubNews() {
+    fetch('notice.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (all) {
+      var u = document.getElementById('pubnews'); if (!u || !all.length) return;
+      u.innerHTML = all.map(newsItem).join(''); u.previousSibling.hidden = false;
+    }).catch(function () {});
+  }
   function news() {
     $('lessonf').hidden = true; $('more').hidden = true; $('write').hidden = true;
     $('plist').innerHTML = '<li class="empty">불러오는 중…</li>';
     fetch('notice.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (all) {
       if (S.board !== 'news') return;
-      $('plist').innerHTML = all.length ? all.map(function (n) {
-        return '<li class="bp nws"><p class="nwt"><span class="nwtag">새 소식</span><span class="small">' + esc(n.date || n.id) + '</span></p><h3>' + esc(n.title) + '</h3>'
-          + (n.items && n.items.length ? '<ul>' + n.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '')   // items는 운영자가 적는 글이라 <b>를 그대로 쓴다
-          + (n.link ? '<a class="btn small" href="' + esc(n.link.href) + '">' + esc(n.link.text || '자세히 보기') + '</a>' : '') + '</li>';
-      }).join('') : '<li class="empty">아직 새 소식이 없어요.</li>';
+      $('plist').innerHTML = all.length ? all.map(newsItem).join('') : '<li class="empty">아직 새 소식이 없어요.</li>';
       if (all[0]) try { localStorage.setItem(SEEN, all[0].id); } catch (e) {}
       newsDot(all);
     }).catch(function () { $('plist').innerHTML = '<li class="empty">새 소식을 불러오지 못했어요.</li>'; });
@@ -1827,7 +1838,7 @@ button.av { border: 0; padding: 0; cursor: pointer; } .hd b[data-note] { cursor:
 .th.sub { margin-left: 19px; padding-left: 21px; border-left: 2px solid var(--rule); border-bottom: 0; grid-template-columns: 32px minmax(0, 1fr); } .th.sub .av { width: 32px; height: 32px; font-size: 14px; }
 .th.main { padding-top: 8px; } .cform .av { opacity: .85; }
 .btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }
-.nws { display: block; padding: 16px 18px; } .nws .nwt { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; } .nws .nwtag { font: 800 12px/1 var(--f-body); color: #fff; background: #1f7a4d; border-radius: 999px; padding: 5px 9px; } .nws h3 { margin: 0 0 6px; font-size: 18px; } .nws ul { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.55; }
+.nws { display: block; padding: 16px 18px; } .nws .nwt { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; } .nws .nwtag { font: 800 12px/1 var(--f-body); color: #fff; background: #1f7a4d; border-radius: 999px; padding: 5px 9px; } .nws h3 { margin: 0 0 6px; font-size: 18px; } .nws ul { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.55; } .nws summary { list-style: none; display: flex; gap: 8px; align-items: center; cursor: pointer; min-height: 32px; } .nws summary::-webkit-details-marker { display: none; } .nws summary::after { content: '▾'; color: #4b566a; } .nws details[open] summary::after { content: '▴'; } .nws .nwh { flex: 1; min-width: 0; font-weight: 800; font-size: 17px; } .nws .nwb { padding-top: 10px; } .nwhead { margin: 22px 0 10px; font-size: 18px; } #pubnews { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 </style>
 <body>
 <div class="wrap">

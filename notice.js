@@ -1,6 +1,6 @@
 /* 새 소식(2026-11-22 «업데이트 내용이나 사용방법 같은 공지가 메인화면이나 선생님 페이지에 바로 나올 수 있게»)
    2026-11-23 «새소식이 한줄로 메인화면에 계속 떠있으면 좋겠고»: 닫는 카드 대신 늘 떠 있는 한 줄로 바꿨다.
-   notice.json 맨 위 소식을 <div id="notice"> 자리에 한 줄로 띄우고, 누르면 펼쳐 내용을 본다.
+   notice.json 최근 소식 다섯 개의 제목을 <div id="notice"> 자리 한 줄에서 4초마다 돌리고, 누르면 그 소식을 펼쳐 본다.
    아직 펼쳐 보지 않은 소식에는 «NEW» 표시가 붙는다(localStorage kkumteul:notice-seen에 본 id를 적는다).
    새 소식은 notice.json 맨 위에 하나 더 적으면 된다. 빌드할 필요 없다.
    data-who="teacher"인 자리는 로그인한 선생님에게만, who가 "all"인 소식은 누구에게나 띄운다.
@@ -51,15 +51,33 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     if (list) { box.innerHTML = all.map(card).join(''); return; }
     var mine = all.filter(function (n) { return n.who === 'all' || teacher || box.getAttribute('data-who') !== 'teacher'; });
-    var n = mine[0], seen = '';
-    if (!n) return;
+    // 2026-11-28 «새소식이 돌아가면서 제목이 나오고, 클릭하면 볼수있게»: 최근 다섯 개 제목을 4초마다 돌리고, 누르면 그때 보이는 소식을 펼친다
+    var pool = mine.slice(0, 5), at = 0, seen = '';
+    if (!pool.length) return;
     try { seen = localStorage.getItem(SEEN) || ''; } catch (e) { /* 막혀도 보인다 */ }
-    box.innerHTML = line(n, seen < n.id);
-    var d = box.firstChild;
-    d.addEventListener('toggle', function () {
-      if (!d.open) return;
-      try { localStorage.setItem(SEEN, n.id); } catch (e) { /* 표시만 남는다 */ }
-      var x = d.querySelector('.nt-new'); if (x) x.remove();
-    });
+    function show(i) {
+      var was = box.firstChild, open = was && was.open;
+      at = (i + pool.length) % pool.length;
+      box.innerHTML = line(pool[at], seen < pool[at].id);
+      var d = box.firstChild, n = pool[at];
+      if (pool.length > 1) d.querySelector('.nt-date').insertAdjacentHTML('afterend', '<span class="nt-date">' + (at + 1) + '/' + pool.length + '</span>');
+      if (open) d.open = true;
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        if (seen < n.id) { seen = n.id; try { localStorage.setItem(SEEN, n.id); } catch (e) { /* 표시만 남는다 */ } }
+        var x = d.querySelector('.nt-new'); if (x) x.remove();
+      });
+      d.addEventListener('mouseenter', function () { hold = true; });
+      d.addEventListener('mouseleave', function () { hold = false; });
+      d.addEventListener('focusin', function () { hold = true; });
+      d.addEventListener('focusout', function () { hold = false; });
+    }
+    var hold = false;
+    show(0);
+    if (pool.length > 1) setInterval(function () {
+      var d = box.firstChild;
+      if (hold || document.hidden || (d && d.open)) return;   // 펼쳐 읽는 중·손이 올라가 있을 때는 멈춘다
+      show(at + 1);
+    }, 4000);
   }).catch(function () { /* 소식이 없어도 쪽은 그대로 */ });
 })();
